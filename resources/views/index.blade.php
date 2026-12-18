@@ -1,49 +1,156 @@
 @extends('templates.base::layouts.master')
 
 @section('head')
+<title>Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap" rel="stylesheet">
+<script>document.title = 'Home';</script>
 <style>
     body.WebDesigner .navigation-holder,
     body.WebDesigner #footer-layout,
     body.WebDesigner .mw-powered-by { display: none !important; }
-    .studio { color: #1c1c1c; background: #fff; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    body.WebDesigner { margin: 0; background: #fff; }
+    .studio, .studio * { box-sizing: border-box; }
+    .studio { color: #111; background: #fff; font-family: Jost, "Segoe UI", "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
     .studio a { color: inherit; text-decoration: none; }
-    .studio-header { background: #111; position: sticky; top: 0; z-index: 5; }
-    .studio-bar { max-width: 1120px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .studio-wordmark { color: #fff; font-weight: 800; letter-spacing: 0.06em; font-size: 18px; }
-    .studio-nav { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; align-items: center; }
-    .studio-nav a { color: #fff; font-size: 15px; }
-    .studio-btn { display: inline-block; background: #111; color: #fff; border: 0; padding: 12px 18px; font-weight: 700; }
-    .studio-btn.light { background: #fff; color: #111; }
-    .studio-hero { position: relative; min-height: 620px; display: grid; color: #fff; }
-    .studio-hero img { width: 100%; height: 620px; object-fit: cover; grid-area: 1 / 1; }
-    .studio-hero-copy { grid-area: 1 / 1; align-self: center; max-width: 760px; padding: 48px 28px; background: rgba(0,0,0,0.45); }
-    .studio-hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 14px; }
-    .studio-hero p { margin: 0 0 12px; }
-    .studio-services, .studio-best, .studio-portfolio, .studio-packets, .studio-talk { max-width: 1120px; margin: 0 auto; padding: 48px 20px; }
-    .studio-services h2, .studio-best h2, .studio-portfolio h2, .studio-packets h2, .studio-talk h2 { margin: 0 0 18px; font-size: 32px; }
-    .studio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .studio-grid article, .studio-cards article { background: #f6f6f6; padding: 16px; }
-    .studio-grid h3, .studio-cards h3 { margin: 0 0 8px; }
-    .studio-best { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
-    .studio-best img { width: 100%; height: 320px; object-fit: cover; }
-    .studio-kicker { letter-spacing: 0.08em; font-weight: 800; margin: 0 0 8px; }
-    .studio-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .studio-cards img { width: 100%; height: 180px; object-fit: cover; }
-    .studio-plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .studio-plans article { background: #111; color: #fff; padding: 18px; }
-    .studio-plans h3 { margin: 0 0 8px; }
-    .studio-plans ul { margin: 12px 0 0; padding-left: 16px; }
-    .studio-fields { display: grid; gap: 10px; max-width: 520px; }
-    .studio-fields input, .studio-fields textarea { width: 100%; border: 1px solid #ccc; padding: 10px; font: inherit; }
-    .studio-footer { background: #111; color: #fff; padding: 28px 20px; }
-    .studio-footer-bar { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; }
-    .studio-footer ul { display: flex; gap: 14px; list-style: none; margin: 8px 0 0; padding: 0; }
-    .studio-footer a { color: #fff; }
-    .studio-copy { margin: 0; text-align: center; background: #f6f6f6; color: #666; padding: 12px; font-size: 13px; }
-    @media (max-width: 800px) {
-        .studio-bar, .studio-grid, .studio-best, .studio-cards, .studio-plans, .studio-footer-bar { display: block; }
-        .studio-hero h1 { font-size: 30px; }
-        .studio-grid article, .studio-plans article { margin-top: 12px; }
+    .studio-header {
+        background: rgb(0, 0, 0);
+        height: 98px;
+        padding: 0 72px 0 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .studio-wordmark { color: #fff; font-size: 20px; font-weight: 400; line-height: 1; }
+    .studio-wordmark span { color: #fff; font-size: 25px; font-weight: 400; line-height: 36px; }
+    .studio-burger {
+        width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
+        display: block; flex: 0 0 25px; cursor: pointer;
+    }
+    .studio-burger svg { width: 25px; height: 25px; display: block; }
+    .studio-burger path { fill: none; stroke: #fff; stroke-width: 5.5; }
+    .studio-hero { position: relative; height: 800px; overflow: hidden; color: #fff; }
+    .studio-hero-bg {
+        position: absolute; inset: 0;
+        background: url("{{ template_asset('img/demo/CPs2X8JYmS8-1600.jpg') }}") center/cover no-repeat;
+    }
+    .studio-hero-overlay { position: absolute; inset: 0; background: rgba(13, 13, 13, 0.75); }
+    .studio-hero-copy {
+        position: relative; z-index: 1; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 40px 16px;
+    }
+    .studio-hero h1 {
+        margin: 0 0 48px; max-width: 994px; color: #fff;
+        font-size: 64px; font-weight: 400; line-height: 96px; text-align: center;
+    }
+    .studio-hero h1 b { font-weight: 700; }
+    .studio-hero p { margin: 0; max-width: 994px; color: #fff; font-size: 20px; font-weight: 400; line-height: 30px; text-align: center; }
+    .studio-band { padding: 72px 40px; text-align: center; }
+    .studio-band p { max-width: 820px; margin: 0 auto 18px; font-size: 22px; line-height: 34px; }
+    .studio-band p:last-child { margin-bottom: 0; }
+    .studio-cta { padding: 48px 20px 64px; text-align: center; }
+    .studio a.studio-site-btn {
+        display: inline-block; color: #111; background: #fff;
+        border: 2px solid #111; border-radius: 0; padding: 16px 28px;
+        font-size: 16px; font-weight: 400; letter-spacing: 0.04em;
+    }
+    .studio-heading { padding: 48px 20px 16px; text-align: center; }
+    .studio-heading h2, .studio-best-title h2, .studio-pack-title h2 {
+        margin: 0; color: #000; font-size: 52px; font-weight: 400; line-height: 78px; text-align: center;
+    }
+    .studio-services {
+        display: grid; grid-template-columns: repeat(4, 315px); justify-content: center; gap: 0;
+        padding-bottom: 40px;
+    }
+    .studio-card img { width: 315px; height: 350px; object-fit: cover; display: block; }
+    .studio-card h4 { margin: 12px 16px; font-size: 22px; font-weight: 400; line-height: 32px; }
+    .studio-card p { margin: 0 16px 24px; font-size: 16px; line-height: 24px; }
+    .studio-quality { position: relative; height: 1000px; overflow: hidden; }
+    .studio-quality video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .studio-quality-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.71); }
+    .studio-quality h2 {
+        position: relative; z-index: 1; margin: 0 auto; max-width: 1065px;
+        color: #fff; font-size: 52px; font-weight: 400; line-height: 78px; text-align: center;
+        padding: 0 24px;
+    }
+    .studio-quality-copy {
+        position: relative; z-index: 1; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .studio-best {
+        position: relative; min-height: 904px; color: #fff; overflow: hidden;
+        display: flex; align-items: center;
+    }
+    .studio-best-bg {
+        position: absolute; inset: 0;
+        background: url("{{ template_asset('img/demo/5U_28ojjgms-1600.jpg') }}") center/cover no-repeat;
+    }
+    .studio-best-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+    .studio-best-grid {
+        position: relative; z-index: 1; width: 100%;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px;
+        padding: 64px 75px;
+    }
+    .studio-best-grid h3 { margin: 0 0 8px; color: #fff; font-size: 28px; font-weight: 400; }
+    .studio-best-grid p { margin: 0; color: #fff; font-size: 16px; line-height: 26px; }
+    .studio-logos {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 36px;
+        padding: 10px 40px 28px;
+    }
+    .studio-logos img { height: 48px; width: auto; max-width: 140px; object-fit: contain; }
+    .studio-trust { text-align: center; margin: 0; padding: 0 20px 36px; font-size: 18px; }
+    .studio-portfolio { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .studio-portfolio img { width: 100%; height: 151px; object-fit: cover; display: block; }
+    .studio-plans {
+        position: relative; min-height: 953px; overflow: hidden;
+        display: flex; align-items: center;
+    }
+    .studio-plans-bg {
+        position: absolute; inset: 0;
+        background: url("{{ template_asset('img/demo/5U_28ojjgms-1600.jpg') }}") center/cover no-repeat;
+    }
+    .studio-plans-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.62); }
+    .studio-plan-grid {
+        position: relative; z-index: 1; width: 100%;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+        padding: 48px 24px; color: #fff;
+    }
+    .studio-plan h2 { margin: 0 0 12px; color: #fff; font-size: 52px; font-weight: 700; line-height: 78px; }
+    .studio-plan p { margin: 0 0 8px; color: #fff; font-size: 16px; line-height: 24px; }
+    .studio-plan ul { margin: 12px 0 0; padding-left: 18px; color: #fff; }
+    .studio-plan li { margin: 4px 0; }
+    .studio-talk { padding: 120px 24px; text-align: center; }
+    .studio-talk p { margin: 0 0 8px; letter-spacing: 0.08em; font-size: 16px; }
+    .studio-talk h3 { margin: 0; font-size: 52px; font-weight: 400; line-height: 78px; }
+    .studio-footer { background: rgb(0, 0, 0); color: #fff; min-height: 775px; padding: 72px 75px 36px; }
+    .studio-footer h3 { margin: 0 0 18px; color: #fff; font-size: 32px; font-weight: 400; }
+    .studio-footer p { margin: 0 0 8px; color: #fff; font-size: 16px; }
+    .studio-footer-links { display: flex; gap: 18px; list-style: none; margin: 28px 0; padding: 0; }
+    .studio-footer-links a { color: #fff; }
+    .studio-footer form { display: grid; gap: 12px; max-width: 480px; margin-top: 24px; }
+    .studio-footer input, .studio-footer textarea {
+        width: 100%; border: 0; padding: 12px; font: inherit; color: #111; background: #fff;
+    }
+    .studio-footer button {
+        border: 0; background: #fff; color: #111; padding: 14px 18px; font: inherit; cursor: pointer;
+    }
+    .studio-footer small { display: block; margin-top: 36px; color: #fff; font-size: 14px; }
+    @media (max-width: 1100px) {
+        .studio-services { grid-template-columns: repeat(2, 315px); }
+    }
+    @media (max-width: 700px) {
+        .studio-header { height: 106px; padding: 0 44px 0 8px; }
+        .studio-hero h1 { font-size: 32px; line-height: 48px; margin-bottom: 20px; }
+        .studio-services, .studio-plan-grid, .studio-best-grid, .studio-portfolio { grid-template-columns: 1fr; }
+        .studio-card img { width: 100%; max-width: 315px; height: 350px; }
+        .studio-plan h2 { font-size: 25px; line-height: 36px; }
+        .studio-footer { min-height: 0; padding: 48px 18px 28px; }
+        .studio-best-grid { padding: 40px 18px; }
+        .studio-quality h2, .studio-heading h2, .studio-best-title h2, .studio-pack-title h2, .studio-talk h3 {
+            font-size: 32px; line-height: 42px;
+        }
     }
 </style>
 @endsection
@@ -51,90 +158,134 @@
 @section('content')
 <div class="studio" id="top">
     <header class="studio-header">
-        <div class="studio-bar">
-            <a class="studio-wordmark" href="#top">WEB DESIGN STUDIO</a>
-            <nav aria-label="Primary">
-                <ul class="studio-nav">
-                    <li><a href="#services">Our Services</a></li>
-                    <li><a href="#blog">Blog</a></li>
-                    <li><a href="#packets">Shop</a></li>
-                    <li><a href="#contact">Contact us</a></li>
-                </ul>
-            </nav>
-        </div>
+        <a class="studio-wordmark" href="#top"><span>WEB DESIGN STUDIO</span></a>
+        <button class="studio-burger" type="button" aria-label="Menu">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="m 70,33 h -40 c 0,0 -6,1.368796 -6,8.5 0,7.131204 6,8.5013 6,8.5013 l 20,-0.0013"></path>
+                <path d="m 70,50 h -40"></path>
+                <path d="m 69.575405,67.073826 h -40 c -5.592752,0 -6.873604,-9.348582 1.371031,-9.348582 8.244634,0 19.053564,21.797129 19.053564,12.274756 l 0,-40"></path>
+            </svg>
+        </button>
     </header>
 
     <section class="studio-hero">
-        <img src="{{ template_asset('img/studio/pair.jpg') }}" alt="Two people working at laptops in a bright office">
+        <div class="studio-hero-bg"></div>
+        <div class="studio-hero-overlay"></div>
         <div class="studio-hero-copy">
-            <h1>WEB DESIGN SERVICES AND CORPORATE IDENTIUTY</h1>
+            <h1><b>WEB DESIGN SERVICES<br>AND CORPORATE IDENTIUTY</b></h1>
             <p>Make your business visible anytime, anywhere with us.</p>
-            <p>Enhance your brand with the help of our expert and ambitious team.</p>
-            <p>Choose from our range of digital and creative services designed specifically to expand your business story.</p>
-            <a class="studio-btn light" href="#packets">MAKE YOUR SITE WITH US</a>
         </div>
     </section>
 
-    <section class="studio-services" id="services">
-        <h2>Our Services</h2>
+    <section class="studio-band">
+        <p>Enhance your brand with the help of our expert and ambitious team.</p>
+        <p>Choose from our range of digital and creative services designed specifically to expand your business story.</p>
+    </section>
+
+    <section class="studio-cta">
+        <a class="studio-site-btn" href="#packets">MAKE YOUR SITE WITH US</a>
+    </section>
+
+    <section class="studio-band">
         <p>Feel free to invite us to speak at your next project or to be of assistance on business, brand, design or innovation topics.</p>
-        <div class="studio-grid">
+    </section>
+
+    <section class="studio-heading" id="services">
+        <h2>Our Services</h2>
+    </section>
+
+    <section class="studio-services" aria-label="Services">
+        <article class="studio-card">
+            <img src="{{ template_asset('img/demo/XkKCui44iM0-1600.jpg') }}" alt="Person working at a desk">
+            <h4>Web Design</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+        </article>
+        <article class="studio-card">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+            <img src="{{ template_asset('img/demo/dWYU3i-mqEo-1600.jpg') }}" alt="Hands reviewing a layout">
+            <h4>Marketing</h4>
+        </article>
+        <article class="studio-card">
+            <img src="{{ template_asset('img/demo/g1Kr4Ozfoac-1600.jpg') }}" alt="Designer at a laptop">
+            <h4>Web Development</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+        </article>
+        <article class="studio-card">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+            <img src="{{ template_asset('img/demo/CPs2X8JYmS8-1600.jpg') }}" alt="Person at a laptop">
+            <h4>Branding</h4>
+        </article>
+    </section>
+
+    <section class="studio-quality">
+        <video autoplay muted loop playsinline src="{{ template_asset('img/demo/2516160-hd-1920-1080-24fps.mp4') }}"></video>
+        <div class="studio-quality-overlay"></div>
+        <div class="studio-quality-copy">
+            <h2>QUALITY DEVELEPMENT WEB DESIGN SERVICES</h2>
+        </div>
+    </section>
+
+    <section class="studio-heading studio-best-title">
+        <h2>What We Do Best</h2>
+    </section>
+
+    <section class="studio-best">
+        <div class="studio-best-bg"></div>
+        <div class="studio-best-overlay"></div>
+        <div class="studio-best-grid">
             <article>
-                <h3>Web Design</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat.</p>
+                <h3>01 Web Design</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
             </article>
             <article>
-                <h3>Marketing</h3>
-                <p>Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+                <h3>02 Product Design</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
             </article>
             <article>
-                <h3>Web Development</h3>
-                <p>Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+                <h3>03 Branding</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
             </article>
             <article>
-                <h3>Branding</h3>
-                <p>Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+                <h3>04 Graphic and video</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
             </article>
         </div>
     </section>
 
-    <section class="studio-best" id="best">
-        <img src="{{ template_asset('img/studio/screens.jpg') }}" alt="Two monitors with abstract color layouts">
-        <div>
-            <p class="studio-kicker">QUALITY DEVELEPMENT</p>
-            <h2>What We Do Best</h2>
-            <p>01. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
-            <h3>Product Design</h3>
-            <p>02. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris.</p>
-            <p>03. Graphic and video</p>
-            <p>04. Brand systems, sites, and the pages that carry them.</p>
-        </div>
+    <section class="studio-heading">
+        <h2>Our Partners</h2>
     </section>
+    <section class="studio-logos" aria-label="Our Partners">
+        <img src="{{ template_asset('img/demo/tn-amazon.webp') }}" alt="Amazon">
+        <img src="{{ template_asset('img/demo/tn-logitech.webp') }}" alt="Logitech">
+        <img src="{{ template_asset('img/demo/tn-facebook.webp') }}" alt="Facebook">
+        <img src="{{ template_asset('img/demo/tn-google.webp') }}" alt="Google">
+        <img src="{{ template_asset('img/demo/tn-linkedin.webp') }}" alt="LinkedIn">
+        <img src="{{ template_asset('img/demo/tn-philips.webp') }}" alt="Philips">
+        <img src="{{ template_asset('img/demo/tn-paypal.webp') }}" alt="PayPal">
+        <img src="{{ template_asset('img/demo/tn-visa.webp') }}" alt="Visa">
+    </section>
+    <p class="studio-trust">Trusted by over 350 companies around the world and growing</p>
 
-    <section class="studio-portfolio" id="portfolio">
+    <section class="studio-heading">
         <h2>Our Portfolio</h2>
-        <p>Our Partners. Trusted by over 350 companies around the world and growing.</p>
-        <div class="studio-cards">
-            <article>
-                <img src="{{ template_asset('img/studio/screens.jpg') }}" alt="Abstract layout on studio monitors">
-                <h3>web design</h3>
-            </article>
-            <article>
-                <img src="{{ template_asset('img/studio/brand.jpg') }}" alt="Color swatches and a closed notebook">
-                <h3>logo</h3>
-            </article>
-            <article>
-                <img src="{{ template_asset('img/studio/pair.jpg') }}" alt="Designers at work in the studio">
-                <h3>personal design</h3>
-            </article>
-        </div>
+    </section>
+    <section class="studio-portfolio" aria-label="Our Portfolio">
+        <img src="{{ template_asset('img/demo/tn-portfolio-1.webp') }}" alt="Portfolio photograph">
+        <img src="{{ template_asset('img/demo/tn-portfolio-2.webp') }}" alt="Portfolio photograph">
+        <img src="{{ template_asset('img/demo/tn-portfolio-3.webp') }}" alt="Portfolio photograph">
+        <img src="{{ template_asset('img/demo/tn-portfolio-4.webp') }}" alt="Portfolio photograph">
     </section>
 
-    <section class="studio-packets" id="packets">
+    <section class="studio-heading studio-pack-title" id="packets">
         <h2>Our Web Packets</h2>
-        <div class="studio-plans">
-            <article>
-                <h3>WEB</h3>
+    </section>
+    <section class="studio-plans">
+        <div class="studio-plans-bg"></div>
+        <div class="studio-plans-overlay"></div>
+        <div class="studio-plan-grid">
+            <article class="studio-plan">
+                <h2>WEB</h2>
                 <p>699'99 $ for first year</p>
                 <p>299'99 $ for renewal</p>
                 <ul>
@@ -147,49 +298,73 @@
                     <li>Free Email Support</li>
                 </ul>
             </article>
-            <article>
-                <h3>WEB Plus</h3>
+            <article class="studio-plan">
+                <h2>WEB Plus</h2>
                 <p>799'99 $ for first year</p>
                 <p>359'99 $ for renewal</p>
+                <ul>
+                    <li>Company identity</li>
+                    <li>Custom Design</li>
+                    <li>Monthly Backup</li>
+                    <li>5 GB Disk Space</li>
+                    <li>SSL Certification</li>
+                    <li>Up to 50 Content Updates</li>
+                    <li>Free Email Support</li>
+                </ul>
             </article>
-            <article>
-                <h3>WEB Store</h3>
+            <article class="studio-plan">
+                <h2>WEB Store</h2>
                 <p>999'99 $ for first year</p>
                 <p>499'99 $ for renewal</p>
+                <ul>
+                    <li>Company identity</li>
+                    <li>Custom Design</li>
+                    <li>Monthly Backup</li>
+                    <li>5 GB Disk Space</li>
+                    <li>SSL Certification</li>
+                    <li>Up to 50 Content Updates</li>
+                    <li>Free Email Support</li>
+                </ul>
             </article>
-            <article>
-                <h3>WEB Cover</h3>
+            <article class="studio-plan">
+                <h2>WEB Cover</h2>
                 <p>1199'99 $ for first year</p>
                 <p>599'99 $ for renewal</p>
+                <ul>
+                    <li>Company identity</li>
+                    <li>Custom Design</li>
+                    <li>Monthly Backup</li>
+                    <li>5 GB Disk Space</li>
+                    <li>SSL Certification</li>
+                    <li>Up to 50 Content Updates</li>
+                    <li>Free Email Support</li>
+                </ul>
             </article>
         </div>
     </section>
 
-    <section class="studio-talk" id="blog">
-        <h2>Work with us</h2>
-        <p>Let's Talk. Leave us an Email to Contact Us.</p>
-    </section>
-
-    <section class="studio-talk" id="contact">
-        <h2>Contact us</h2>
-        <form class="studio-fields" action="#contact" method="get">
-            <label>Name<input name="name" placeholder="Name"></label>
-            <label>Email<input type="email" name="email" placeholder="Email"></label>
-            <button class="studio-btn" type="submit">Send Message</button>
-        </form>
+    <section class="studio-talk">
+        <p>WORK WITH US</p>
+        <h3>Let's Talk</h3>
     </section>
 
     <footer class="studio-footer">
-        <div class="studio-footer-bar">
-            <strong>WEB DESIGN STUDIO</strong>
-            <ul>
-                <li><a href="#services">Our Services</a></li>
-                <li><a href="#portfolio">Our Portfolio</a></li>
-                <li><a href="#packets">Shop</a></li>
-                <li><a href="#contact">Contact us</a></li>
-            </ul>
-        </div>
+        <h3>Leave us an Email to Contact Us!</h3>
+        <p>Phone 123-456-7890</p>
+        <p>Email mail@yourcompany.com</p>
+        <form action="#top" method="get">
+            <input name="name" placeholder="Name" aria-label="Name">
+            <input type="email" name="email" placeholder="Email" aria-label="Email">
+            <textarea name="message" rows="4" placeholder="Message" aria-label="Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <ul class="studio-footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#services">Blog</a></li>
+            <li><a href="#packets">Shop</a></li>
+            <li><a href="#top">Contact us</a></li>
+        </ul>
+        <small>© All Rights Reserved.</small>
     </footer>
-    <p class="studio-copy">© All Rights Reserved. WEB DESIGN STUDIO</p>
 </div>
 @endsection
