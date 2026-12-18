@@ -29,7 +29,7 @@
         display: block; flex: 0 0 25px; cursor: pointer;
     }
     .studio-burger svg { width: 25px; height: 25px; display: block; }
-    .studio-burger path { fill: none; stroke: #fff; stroke-width: 5.5; }
+    .studio-burger path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: butt; }
     .studio-hero { position: relative; height: 800px; overflow: hidden; color: #fff; }
     .studio-hero-bg {
         position: absolute; inset: 0;
@@ -64,8 +64,12 @@
         display: grid; grid-template-columns: repeat(4, 315px); justify-content: center; gap: 0;
         padding-bottom: 40px;
     }
+    .studio-shot { position: relative; width: 315px; }
     .studio-card img { width: 315px; height: 350px; object-fit: cover; display: block; }
-    .studio-card h4 { margin: 12px 16px; font-size: 22px; font-weight: 400; line-height: 32px; }
+    .studio-card h4 {
+        position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 16px;
+        background: rgb(81, 0, 255); color: #fff; font-size: 32px; font-weight: 700; line-height: 1.2;
+    }
     .studio-card p { margin: 0 16px 24px; font-size: 16px; line-height: 24px; }
     .studio-quality { position: relative; height: 1000px; overflow: hidden; }
     .studio-quality video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -93,7 +97,8 @@
         display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px;
         padding: 64px 75px;
     }
-    .studio-best-grid h3 { margin: 0 0 8px; color: #fff; font-size: 28px; font-weight: 400; }
+    .studio-best-item { display: flex; align-items: flex-start; gap: 16px; }
+    .studio-best-grid h3 { margin: 0 0 8px; color: #fff; font-size: 44px; font-weight: 700; line-height: 1.1; }
     .studio-best-grid p { margin: 0; color: #fff; font-size: 16px; line-height: 26px; }
     .studio-logos {
         display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 36px;
@@ -101,8 +106,8 @@
     }
     .studio-logos img { height: 48px; width: auto; max-width: 140px; object-fit: contain; }
     .studio-trust { text-align: center; margin: 0; padding: 0 20px 36px; font-size: 18px; }
-    .studio-portfolio { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .studio-portfolio img { width: 100%; height: 151px; object-fit: cover; display: block; }
+    .studio-portfolio { display: grid; grid-template-columns: 1fr 1fr; width: calc(100% + 24px); margin-left: -12px; }
+    .studio-portfolio img { width: 100%; height: 429px; object-fit: cover; display: block; }
     .studio-plans {
         position: relative; min-height: 953px; overflow: hidden;
         display: flex; align-items: center;
@@ -118,23 +123,27 @@
         padding: 48px 24px; color: #fff;
     }
     .studio-plan h2 { margin: 0 0 12px; color: #fff; font-size: 52px; font-weight: 700; line-height: 78px; }
-    .studio-plan p { margin: 0 0 8px; color: #fff; font-size: 16px; line-height: 24px; }
+    .studio-plan p { margin: 0 0 8px; color: #fff; font-size: 32px; font-weight: 700; line-height: 1.2; }
     .studio-plan ul { margin: 12px 0 0; padding-left: 18px; color: #fff; }
     .studio-plan li { margin: 4px 0; }
     .studio-talk { padding: 120px 24px; text-align: center; }
     .studio-talk p { margin: 0 0 8px; letter-spacing: 0.08em; font-size: 16px; }
-    .studio-talk h3 { margin: 0; font-size: 52px; font-weight: 400; line-height: 78px; }
+    .studio-talk h3 { margin: 0; color: rgb(81, 0, 255); font-size: 120px; font-weight: 700; line-height: 1.05; }
+    .studio-more { text-align: center; margin: 28px 0 8px; }
+    .studio-more a { color: rgb(81, 0, 255); font-size: 16px; font-weight: 700; }
     .studio-footer { background: rgb(0, 0, 0); color: #fff; min-height: 775px; padding: 72px 75px 36px; }
-    .studio-footer h3 { margin: 0 0 18px; color: #fff; font-size: 32px; font-weight: 400; }
+    .studio-footer h3 { margin: 0 0 18px; color: #fff; font-size: 52px; font-weight: 700; line-height: 1.2; text-align: center; }
     .studio-footer p { margin: 0 0 8px; color: #fff; font-size: 16px; }
     .studio-footer-links { display: flex; gap: 18px; list-style: none; margin: 28px 0; padding: 0; }
     .studio-footer-links a { color: #fff; }
-    .studio-footer form { display: grid; gap: 12px; max-width: 480px; margin-top: 24px; }
+    .studio-footer form { display: grid; gap: 12px; max-width: none; margin-top: 24px; }
     .studio-footer input, .studio-footer textarea {
-        width: 100%; border: 0; padding: 12px; font: inherit; color: #111; background: #fff;
+        width: 100%; border: 0; padding: 12px; font: inherit; color: #fff; background: rgb(81, 0, 255);
     }
+    .studio-footer input::placeholder, .studio-footer textarea::placeholder { color: #fff; }
     .studio-footer button {
-        border: 0; background: #fff; color: #111; padding: 14px 18px; font: inherit; cursor: pointer;
+        border: 0; background: rgb(81, 0, 255); color: #fff; width: 293px; height: 52px;
+        margin-left: auto; padding: 0; font: inherit; font-weight: 700; cursor: pointer;
     }
     .studio-footer small { display: block; margin-top: 36px; color: #fff; font-size: 14px; }
     @media (max-width: 1100px) {
@@ -142,15 +151,26 @@
     }
     @media (max-width: 700px) {
         .studio-header { height: 106px; padding: 0 44px 0 8px; }
+        .studio-hero-copy { transform: translateY(-66px); }
         .studio-hero h1 { font-size: 32px; line-height: 48px; margin-bottom: 20px; }
         .studio-services, .studio-plan-grid, .studio-best-grid, .studio-portfolio { grid-template-columns: 1fr; }
-        .studio-card img { width: 100%; max-width: 315px; height: 350px; }
+        .studio-portfolio { width: 100%; margin-left: 0; }
+        .studio-quality { height: 944px; }
+        .studio-card img, .studio-shot { width: 100%; max-width: 315px; }
+        .studio-card img { height: 350px; }
         .studio-plan h2 { font-size: 25px; line-height: 36px; }
         .studio-footer { min-height: 0; padding: 48px 18px 28px; }
         .studio-best-grid { padding: 40px 18px; }
-        .studio-quality h2, .studio-heading h2, .studio-best-title h2, .studio-pack-title h2, .studio-talk h3 {
+        .studio-quality h2, .studio-heading h2, .studio-best-title h2, .studio-pack-title h2 {
             font-size: 32px; line-height: 42px;
         }
+        .studio-talk h3 { font-size: 120px; line-height: 1.05; }
+        .studio-talk { padding: 48px 12px; }
+    }
+    @media (min-width: 701px) {
+        .studio-hero-copy { transform: translateY(-24px); }
+        .studio-hero h1 { line-height: 109px; }
+        .studio-plan:last-child h2 { width: 268px; }
     }
 </style>
 @endsection
@@ -160,10 +180,10 @@
     <header class="studio-header">
         <a class="studio-wordmark" href="#top"><span>WEB DESIGN STUDIO</span></a>
         <button class="studio-burger" type="button" aria-label="Menu">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-                <path d="m 70,33 h -40 c 0,0 -6,1.368796 -6,8.5 0,7.131204 6,8.5013 6,8.5013 l 20,-0.0013"></path>
-                <path d="m 70,50 h -40"></path>
-                <path d="m 69.575405,67.073826 h -40 c -5.592752,0 -6.873604,-9.348582 1.371031,-9.348582 8.244634,0 19.053564,21.797129 19.053564,12.274756 l 0,-40"></path>
+            <svg viewBox="0 0 25 25" aria-hidden="true">
+                <path d="M3 6.5h19"></path>
+                <path d="M3 12.5h19"></path>
+                <path d="M3 18.5h19"></path>
             </svg>
         </button>
     </header>
@@ -196,24 +216,32 @@
 
     <section class="studio-services" aria-label="Services">
         <article class="studio-card">
-            <img src="{{ template_asset('img/demo/XkKCui44iM0-1600.jpg') }}" alt="Person working at a desk">
-            <h4>Web Design</h4>
+            <div class="studio-shot">
+                <img src="{{ template_asset('img/demo/XkKCui44iM0-1600.jpg') }}" alt="Person working at a desk">
+                <h4>Web Design</h4>
+            </div>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
         </article>
         <article class="studio-card">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
-            <img src="{{ template_asset('img/demo/dWYU3i-mqEo-1600.jpg') }}" alt="Hands reviewing a layout">
-            <h4>Marketing</h4>
+            <div class="studio-shot">
+                <img src="{{ template_asset('img/demo/dWYU3i-mqEo-1600.jpg') }}" alt="Hands reviewing a layout">
+                <h4>Marketing</h4>
+            </div>
         </article>
         <article class="studio-card">
-            <img src="{{ template_asset('img/demo/g1Kr4Ozfoac-1600.jpg') }}" alt="Designer at a laptop">
-            <h4>Web Development</h4>
+            <div class="studio-shot">
+                <img src="{{ template_asset('img/demo/g1Kr4Ozfoac-1600.jpg') }}" alt="Designer at a laptop">
+                <h4>Web Development</h4>
+            </div>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
         </article>
         <article class="studio-card">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
-            <img src="{{ template_asset('img/demo/CPs2X8JYmS8-1600.jpg') }}" alt="Person at a laptop">
-            <h4>Branding</h4>
+            <div class="studio-shot">
+                <img src="{{ template_asset('img/demo/CPs2X8JYmS8-1600.jpg') }}" alt="Person at a laptop">
+                <h4>Branding</h4>
+            </div>
         </article>
     </section>
 
@@ -233,21 +261,33 @@
         <div class="studio-best-bg"></div>
         <div class="studio-best-overlay"></div>
         <div class="studio-best-grid">
-            <article>
-                <h3>01 Web Design</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+            <article class="studio-best-item">
+                <h3>01</h3>
+                <div>
+                    <h3>Web Design</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                </div>
             </article>
-            <article>
-                <h3>02 Product Design</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+            <article class="studio-best-item">
+                <h3>02</h3>
+                <div>
+                    <h3>Product Design</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                </div>
             </article>
-            <article>
-                <h3>03 Branding</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+            <article class="studio-best-item">
+                <h3>03</h3>
+                <div>
+                    <h3>Branding</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                </div>
             </article>
-            <article>
-                <h3>04 Graphic and video</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+            <article class="studio-best-item">
+                <h3>04</h3>
+                <div>
+                    <h3>Graphic and video</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                </div>
             </article>
         </div>
     </section>
@@ -342,6 +382,7 @@
             </article>
         </div>
     </section>
+    <p class="studio-more"><a href="#packets">Learn more</a></p>
 
     <section class="studio-talk">
         <p>WORK WITH US</p>
