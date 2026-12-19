@@ -4,7 +4,8 @@
 <title>Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css">
 <script>document.title = 'Home';</script>
 <style>
     body.WebDesigner .navigation-holder,
@@ -24,12 +25,32 @@
     }
     .studio-wordmark { color: #fff; font-size: 20px; font-weight: 400; line-height: 1; }
     .studio-wordmark span { color: #fff; font-size: 25px; font-weight: 400; line-height: 36px; }
+    .studio-header { position: relative; z-index: 70; }
     .studio-burger {
         width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
-        display: block; flex: 0 0 25px; cursor: pointer;
+        display: block; flex: 0 0 25px; cursor: pointer; color: #fff;
     }
-    .studio-burger svg { width: 25px; height: 25px; display: block; }
-    .studio-burger path { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: butt; }
+    .studio-burger svg { width: 25px; height: 25px; display: block; cursor: pointer; transition: transform 400ms; }
+    .mw-vhmbgr--line {
+        fill: none; stroke: currentColor; stroke-width: 5.5; stroke-linecap: round;
+        transition: stroke-dasharray 400ms, stroke-dashoffset 400ms;
+    }
+    .mw-vhmbgr7 .mw-vhmbgr--top { stroke-dasharray: 40 82; }
+    .mw-vhmbgr7 .mw-vhmbgr--middle { stroke-dasharray: 40 111; }
+    .mw-vhmbgr7 .mw-vhmbgr--bottom { stroke-dasharray: 40 161; }
+    .mw-vhmbgrRotate.mw-vhmbgr-active { transform: rotate(45deg); }
+    .mw-vhmbgr7.mw-vhmbgr-active .mw-vhmbgr--top { stroke-dasharray: 17 82; stroke-dashoffset: -62px; }
+    .mw-vhmbgr7.mw-vhmbgr-active .mw-vhmbgr--middle { stroke-dashoffset: 23px; }
+    .mw-vhmbgr7.mw-vhmbgr-active .mw-vhmbgr--bottom { stroke-dashoffset: -83px; }
+    .studio-panel {
+        display: none; position: fixed; top: 98px; right: 0; width: 600px; height: 100vh;
+        background: rgb(0, 0, 0); z-index: 60; padding: 115px 0 0 60px; box-sizing: border-box;
+    }
+    body.studio-menu-open .studio-panel { display: block; }
+    .studio-panel a {
+        display: block; width: 480px; max-width: calc(100% - 60px); margin: 0 0 40px;
+        color: rgb(255, 255, 255); font-size: 24px; font-weight: 600; line-height: 36px;
+    }
     .studio-hero { position: relative; height: 800px; overflow: hidden; color: #fff; }
     .studio-hero-bg {
         position: absolute; inset: 0;
@@ -66,9 +87,16 @@
     }
     .studio-shot { position: relative; width: 315px; }
     .studio-card img { width: 315px; height: 350px; object-fit: cover; display: block; }
+    .studio-titleband {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 100px;
+        display: flex; align-items: center; padding: 0 8px;
+        background: rgba(81, 0, 255, 0.7);
+    }
+    .studio-card-flip .studio-titleband { top: 0; bottom: auto; background: rgba(0, 0, 0, 0.7); }
+    .studio-titlebox { display: inline-block; background: transparent; padding: 8px; }
     .studio-card h4 {
-        position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 10px 16px;
-        background: rgb(81, 0, 255); color: #fff; font-size: 32px; font-weight: 700; line-height: 1.2;
+        position: static; margin: 0; background: transparent; color: #fff;
+        font-size: 32px; font-weight: 700; line-height: 48px;
     }
     .studio-card p { margin: 0 16px 24px; font-size: 16px; line-height: 24px; }
     .studio-quality { position: relative; height: 1000px; overflow: hidden; }
@@ -116,36 +144,62 @@
         position: absolute; inset: 0;
         background: url("{{ template_asset('img/demo/5U_28ojjgms-1600.jpg') }}") center/cover no-repeat;
     }
-    .studio-plans-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.62); }
+    .studio-plans-overlay { display: none; }
     .studio-plan-grid {
         position: relative; z-index: 1; width: 100%;
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
-        padding: 48px 24px; color: #fff;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+        padding: 0; color: #fff;
     }
-    .studio-plan h2 { margin: 0 0 12px; color: #fff; font-size: 52px; font-weight: 700; line-height: 78px; }
+    .studio-plan { min-height: 635px; padding: 24px; background: rgba(0, 0, 0, 0.6); }
+    .studio-plan-purple { background: rgba(81, 0, 255, 0.6); }
+    .studio-plan h2 { margin: 0 0 12px; color: #fff; font-size: 52px; font-weight: 700; line-height: 78px; background: transparent; }
     .studio-plan p { margin: 0 0 8px; color: #fff; font-size: 32px; font-weight: 700; line-height: 1.2; }
-    .studio-plan ul { margin: 12px 0 0; padding-left: 18px; color: #fff; }
-    .studio-plan li { margin: 4px 0; }
+    .studio-plan ul { margin: 12px 0 0; padding: 0; list-style: none; color: #fff; }
+    .studio-plan li { margin: 4px 0; line-height: 32px; }
     .studio-talk { padding: 120px 24px; text-align: center; }
-    .studio-talk p { margin: 0 0 8px; letter-spacing: 0.08em; font-size: 16px; }
+    .studio-pill {
+        display: inline-block; margin: 0 0 8px; padding: 0 23px; height: 30px; line-height: 26px;
+        border: 2px solid rgb(225, 225, 225); border-radius: 40px; background: transparent;
+        color: rgba(0, 0, 0, 0.7); font-size: 13px; font-weight: 400; letter-spacing: 0;
+    }
     .studio-talk h3 { margin: 0; color: rgb(81, 0, 255); font-size: 120px; font-weight: 700; line-height: 1.05; }
     .studio-more { text-align: center; margin: 28px 0 8px; }
-    .studio-more a { color: rgb(81, 0, 255); font-size: 16px; font-weight: 700; }
+    .studio-more a {
+        display: inline-block; width: 129px; height: 52px; padding: 12px 0; box-sizing: border-box;
+        color: rgb(255, 255, 255); background: rgb(81, 0, 255); border: 2px solid rgb(59, 156, 220);
+        border-radius: 1px; font-size: 16px; font-weight: 400; line-height: 24px; text-align: center;
+    }
     .studio-footer { background: rgb(0, 0, 0); color: #fff; min-height: 775px; padding: 72px 75px 36px; }
-    .studio-footer h3 { margin: 0 0 18px; color: #fff; font-size: 52px; font-weight: 700; line-height: 1.2; text-align: center; }
-    .studio-footer p { margin: 0 0 8px; color: #fff; font-size: 16px; }
-    .studio-footer-links { display: flex; gap: 18px; list-style: none; margin: 28px 0; padding: 0; }
-    .studio-footer-links a { color: #fff; }
-    .studio-footer form { display: grid; gap: 12px; max-width: none; margin-top: 24px; }
+    .studio-footer h3 { margin: 0 0 28px; color: #fff; font-size: 52px; font-weight: 700; line-height: 1.2; text-align: center; }
+    .studio-foot { display: grid; grid-template-columns: minmax(0, 1fr) 180px 293px; column-gap: 48px; align-items: start; }
+    .studio-contact small { display: block; color: #fff; font-size: 16px; }
+    .studio-contact p { margin: 8px 0 18px; color: #fff; font-size: 16px; }
+    .studio-contact a { color: rgb(81, 0, 255); }
+    .studio-social { display: flex; gap: 25px; margin-top: 8px; }
+    .studio-social a {
+        width: 40px; height: 40px; border-radius: 100px; border: 1px solid rgb(236, 236, 236);
+        background: transparent; color: rgb(81, 0, 255);
+        display: inline-flex; align-items: center; justify-content: center;
+    }
+    .studio-social .mdi, .studio-social .mdi:before {
+        font-family: "Material Design Icons"; font-style: normal; font-weight: normal;
+        font-size: 20px; line-height: 1; color: rgb(81, 0, 255);
+    }
+    .studio-footer-links { display: flex; flex-direction: column; gap: 0; list-style: none; margin: 0; padding: 0; }
+    .studio-footer-links a { display: block; height: 40px; line-height: 40px; color: rgb(81, 0, 255); font-size: 16px; }
+    .studio-footer form { display: grid; gap: 16px; width: 293px; max-width: 293px; margin: 0 0 0 auto; }
     .studio-footer input, .studio-footer textarea {
-        width: 100%; border: 0; padding: 12px; font: inherit; color: #fff; background: rgb(81, 0, 255);
+        width: 293px; max-width: 100%; border: 1px solid rgb(0, 0, 0); border-radius: 0; padding: 15px;
+        font: inherit; font-size: 16px; color: rgb(0, 0, 0); background: rgb(81, 0, 255); box-sizing: border-box;
     }
-    .studio-footer input::placeholder, .studio-footer textarea::placeholder { color: #fff; }
+    .studio-footer input { height: 56px; }
+    .studio-footer textarea { height: 104px; resize: none; }
+    .studio-footer input::placeholder, .studio-footer textarea::placeholder { color: rgb(255, 255, 255); }
     .studio-footer button {
-        border: 0; background: rgb(81, 0, 255); color: #fff; width: 293px; height: 52px;
-        margin-left: auto; padding: 0; font: inherit; font-weight: 700; cursor: pointer;
+        border: 2px solid rgb(81, 0, 255); border-radius: 1px; background: rgb(81, 0, 255); color: #fff;
+        width: 293px; max-width: 100%; height: 52px; margin: 0; padding: 0; font: inherit; font-weight: 400; cursor: pointer;
     }
-    .studio-footer small { display: block; margin-top: 36px; color: #fff; font-size: 14px; }
+    .studio-footer > small { display: block; margin-top: 36px; color: #fff; font-size: 14px; }
     @media (max-width: 1100px) {
         .studio-services { grid-template-columns: repeat(2, 315px); }
     }
@@ -160,6 +214,10 @@
         .studio-card img { height: 350px; }
         .studio-plan h2 { font-size: 25px; line-height: 36px; }
         .studio-footer { min-height: 0; padding: 48px 18px 28px; }
+        .studio-foot { grid-template-columns: 1fr; row-gap: 28px; }
+        .studio-footer form, .studio-footer input, .studio-footer textarea, .studio-footer button { width: 293px; margin-left: 0; }
+        .studio-panel { top: 0; left: 0; width: 100%; height: 100%; padding: 150px 24px 0; }
+        .studio-panel a { width: auto; }
         .studio-best-grid { padding: 40px 18px; }
         .studio-quality h2, .studio-heading h2, .studio-best-title h2, .studio-pack-title h2 {
             font-size: 32px; line-height: 42px;
@@ -179,14 +237,20 @@
 <div class="studio" id="top">
     <header class="studio-header">
         <a class="studio-wordmark" href="#top"><span>WEB DESIGN STUDIO</span></a>
-        <button class="studio-burger" type="button" aria-label="Menu">
-            <svg viewBox="0 0 25 25" aria-hidden="true">
-                <path d="M3 6.5h19"></path>
-                <path d="M3 12.5h19"></path>
-                <path d="M3 18.5h19"></path>
+        <button class="studio-burger" type="button" aria-label="Menu" aria-expanded="false">
+            <svg class="mw-vhmbgr mw-vhmbgrRotate mw-vhmbgr7" viewBox="0 0 100 100" aria-hidden="true">
+                <path class="mw-vhmbgr--line mw-vhmbgr--top" d="m 70,33 h -40 c 0,0 -6,1.368796 -6,8.5 0,7.131204 6,8.5013 6,8.5013 l 20,-0.0013"></path>
+                <path class="mw-vhmbgr--line mw-vhmbgr--middle" d="m 70,50 h -40"></path>
+                <path class="mw-vhmbgr--line mw-vhmbgr--bottom" d="m 69.575405,67.073826 h -40 c -5.592752,0 -6.873604,-9.348582 1.371031,-9.348582 8.244634,0 19.053564,21.797129 19.053564,12.274756 l 0,-40"></path>
             </svg>
         </button>
     </header>
+    <nav class="studio-panel" aria-label="Menu">
+        <a href="#top">Home</a>
+        <a href="#services">Blog</a>
+        <a href="#packets">Shop</a>
+        <a href="#top">Contact us</a>
+    </nav>
 
     <section class="studio-hero">
         <div class="studio-hero-bg"></div>
@@ -218,29 +282,29 @@
         <article class="studio-card">
             <div class="studio-shot">
                 <img src="{{ template_asset('img/demo/XkKCui44iM0-1600.jpg') }}" alt="Person working at a desk">
-                <h4>Web Design</h4>
+                <div class="studio-titleband"><div class="studio-titlebox"><h4>Web Design</h4></div></div>
             </div>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
         </article>
-        <article class="studio-card">
+        <article class="studio-card studio-card-flip">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
             <div class="studio-shot">
                 <img src="{{ template_asset('img/demo/dWYU3i-mqEo-1600.jpg') }}" alt="Hands reviewing a layout">
-                <h4>Marketing</h4>
+                <div class="studio-titleband"><div class="studio-titlebox"><h4>Marketing</h4></div></div>
             </div>
         </article>
         <article class="studio-card">
             <div class="studio-shot">
                 <img src="{{ template_asset('img/demo/g1Kr4Ozfoac-1600.jpg') }}" alt="Designer at a laptop">
-                <h4>Web Development</h4>
+                <div class="studio-titleband"><div class="studio-titlebox"><h4>Web Development</h4></div></div>
             </div>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
         </article>
-        <article class="studio-card">
+        <article class="studio-card studio-card-flip">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
             <div class="studio-shot">
                 <img src="{{ template_asset('img/demo/CPs2X8JYmS8-1600.jpg') }}" alt="Person at a laptop">
-                <h4>Branding</h4>
+                <div class="studio-titleband"><div class="studio-titlebox"><h4>Branding</h4></div></div>
             </div>
         </article>
     </section>
@@ -329,27 +393,27 @@
                 <p>699'99 $ for first year</p>
                 <p>299'99 $ for renewal</p>
                 <ul>
-                    <li>Company identity</li>
-                    <li>Custom Design</li>
-                    <li>Monthly Backup</li>
-                    <li>5 GB Disk Space</li>
-                    <li>SSL Certification</li>
-                    <li>Up to 50 Content Updates</li>
-                    <li>Free Email Support</li>
+                    <li>+ Company identity</li>
+                    <li>+ Custom Design</li>
+                    <li>+ Monthly Backup</li>
+                    <li>+ 5 GB Disk Space</li>
+                    <li>+ SSL Certification</li>
+                    <li>+ Up to 50 Content Updates</li>
+                    <li>+ Free Email Support</li>
                 </ul>
             </article>
-            <article class="studio-plan">
+            <article class="studio-plan studio-plan-purple">
                 <h2>WEB Plus</h2>
                 <p>799'99 $ for first year</p>
                 <p>359'99 $ for renewal</p>
                 <ul>
-                    <li>Company identity</li>
-                    <li>Custom Design</li>
-                    <li>Monthly Backup</li>
-                    <li>5 GB Disk Space</li>
-                    <li>SSL Certification</li>
-                    <li>Up to 50 Content Updates</li>
-                    <li>Free Email Support</li>
+                    <li>+ Company identity</li>
+                    <li>+ Custom Design</li>
+                    <li>+ Monthly Backup</li>
+                    <li>+ 5 GB Disk Space</li>
+                    <li>+ SSL Certification</li>
+                    <li>+ Up to 50 Content Updates</li>
+                    <li>+ Free Email Support</li>
                 </ul>
             </article>
             <article class="studio-plan">
@@ -357,27 +421,27 @@
                 <p>999'99 $ for first year</p>
                 <p>499'99 $ for renewal</p>
                 <ul>
-                    <li>Company identity</li>
-                    <li>Custom Design</li>
-                    <li>Monthly Backup</li>
-                    <li>5 GB Disk Space</li>
-                    <li>SSL Certification</li>
-                    <li>Up to 50 Content Updates</li>
-                    <li>Free Email Support</li>
+                    <li>+ Company identity</li>
+                    <li>+ Custom Design</li>
+                    <li>+ Monthly Backup</li>
+                    <li>+ 5 GB Disk Space</li>
+                    <li>+ SSL Certification</li>
+                    <li>+ Up to 50 Content Updates</li>
+                    <li>+ Free Email Support</li>
                 </ul>
             </article>
-            <article class="studio-plan">
+            <article class="studio-plan studio-plan-purple">
                 <h2>WEB Cover</h2>
                 <p>1199'99 $ for first year</p>
                 <p>599'99 $ for renewal</p>
                 <ul>
-                    <li>Company identity</li>
-                    <li>Custom Design</li>
-                    <li>Monthly Backup</li>
-                    <li>5 GB Disk Space</li>
-                    <li>SSL Certification</li>
-                    <li>Up to 50 Content Updates</li>
-                    <li>Free Email Support</li>
+                    <li>+ Company identity</li>
+                    <li>+ Custom Design</li>
+                    <li>+ Monthly Backup</li>
+                    <li>+ 5 GB Disk Space</li>
+                    <li>+ SSL Certification</li>
+                    <li>+ Up to 50 Content Updates</li>
+                    <li>+ Free Email Support</li>
                 </ul>
             </article>
         </div>
@@ -385,27 +449,51 @@
     <p class="studio-more"><a href="#packets">Learn more</a></p>
 
     <section class="studio-talk">
-        <p>WORK WITH US</p>
+        <p class="studio-pill">WORK WITH US</p>
         <h3>Let's Talk</h3>
     </section>
 
     <footer class="studio-footer">
         <h3>Leave us an Email to Contact Us!</h3>
-        <p>Phone 123-456-7890</p>
-        <p>Email mail@yourcompany.com</p>
-        <form action="#top" method="get">
-            <input name="name" placeholder="Name" aria-label="Name">
-            <input type="email" name="email" placeholder="Email" aria-label="Email">
-            <textarea name="message" rows="4" placeholder="Message" aria-label="Message"></textarea>
-            <button type="submit">Send Message</button>
-        </form>
-        <ul class="studio-footer-links">
-            <li><a href="#top">Home</a></li>
-            <li><a href="#services">Blog</a></li>
-            <li><a href="#packets">Shop</a></li>
-            <li><a href="#top">Contact us</a></li>
-        </ul>
+        <div class="studio-foot">
+            <div class="studio-contact">
+                <small>Phone</small>
+                <p>123-456-7890</p>
+                <small>Email</small>
+                <p><a href="mailto:mail@yourcompany.com">mail@yourcompany.com</a></p>
+                <div class="studio-social">
+                    <a href="https://facebook.com/" aria-label="Facebook" target="_blank"><i class="mdi mdi-facebook"></i></a>
+                    <a href="https://twitter.com/" aria-label="Twitter" target="_blank"><i class="mdi mdi-twitter"></i></a>
+                    <a href="https://linkedin.com/in/" aria-label="LinkedIn" target="_blank"><i class="mdi mdi-linkedin"></i></a>
+                </div>
+            </div>
+            <ul class="studio-footer-links">
+                <li><a href="#top">Home</a></li>
+                <li><a href="#services">Blog</a></li>
+                <li><a href="#packets">Shop</a></li>
+                <li><a href="#top">Contact us</a></li>
+            </ul>
+            <form action="#top" method="get">
+                <input name="name" placeholder="Name" aria-label="Name">
+                <input type="email" name="email" placeholder="Email" aria-label="Email">
+                <textarea name="message" rows="4" placeholder="Message about the project" aria-label="Message"></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
         <small>© All Rights Reserved.</small>
     </footer>
 </div>
+<script>
+(function () {
+    var btn = document.querySelector('.studio-burger');
+    var panel = document.querySelector('.studio-panel');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', function () {
+        var open = document.body.classList.toggle('studio-menu-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var svg = btn.querySelector('svg');
+        if (svg) svg.classList.toggle('mw-vhmbgr-active', open);
+    });
+})();
+</script>
 @endsection
