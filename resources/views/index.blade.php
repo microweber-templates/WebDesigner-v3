@@ -82,9 +82,12 @@
         margin: 0; color: #000; font-size: 52px; font-weight: 400; line-height: 78px; text-align: center;
     }
     .studio-services {
-        display: grid; grid-template-columns: repeat(4, 315px); justify-content: center; gap: 0;
+        display: grid; grid-template-columns: repeat(2, 315px); justify-content: center;
+        column-gap: 24px; row-gap: 24px; align-items: start;
         padding-bottom: 40px;
     }
+    .studio-card { display: flex; flex-direction: column; }
+    .studio-card-flip .studio-shot { order: -1; }
     .studio-shot { position: relative; width: 315px; }
     .studio-card img { width: 315px; height: 350px; object-fit: cover; display: block; }
     .studio-titleband {
