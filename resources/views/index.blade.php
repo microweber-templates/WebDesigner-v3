@@ -25,8 +25,9 @@
     }
     .studio-wordmark { color: #fff; font-size: 20px; font-weight: 400; line-height: 1; }
     .studio-wordmark span { color: #fff; font-size: 25px; font-weight: 400; line-height: 36px; }
-    .studio-header { position: relative; z-index: 70; }
+    .studio-header { position: relative; z-index: 100; }
     .studio-burger {
+        position: relative; z-index: 2;
         width: 25px; height: 25px; padding: 0; border: 0; background: transparent;
         display: block; flex: 0 0 25px; cursor: pointer; color: #fff;
     }
@@ -50,6 +51,12 @@
     .studio-panel a {
         display: block; width: 480px; max-width: calc(100% - 60px); margin: 0 0 40px;
         color: rgb(255, 255, 255); font-size: 24px; font-weight: 600; line-height: 36px;
+    }
+    .studio-close {
+        position: absolute; top: 28px; right: 28px; z-index: 2;
+        width: 48px; height: 48px; margin: 0; padding: 0; border: 0;
+        background: transparent; color: #fff; cursor: pointer;
+        font-size: 42px; line-height: 48px; font-weight: 400;
     }
     .studio-hero { position: relative; height: 800px; overflow: hidden; color: #fff; }
     .studio-hero-bg {
@@ -219,8 +226,10 @@
         .studio-footer { min-height: 0; padding: 48px 18px 28px; }
         .studio-foot { grid-template-columns: 1fr; row-gap: 28px; }
         .studio-footer form, .studio-footer input, .studio-footer textarea, .studio-footer button { width: 293px; margin-left: 0; }
+        .studio-header { z-index: 100; }
         .studio-panel { top: 0; left: 0; width: 100%; height: 100%; padding: 150px 24px 0; }
         .studio-panel a { width: auto; }
+        .studio-close { top: 118px; right: 16px; }
         .studio-best-grid { padding: 40px 18px; }
         .studio-quality h2, .studio-heading h2, .studio-best-title h2, .studio-pack-title h2 {
             font-size: 32px; line-height: 42px;
@@ -249,6 +258,7 @@
         </button>
     </header>
     <nav class="studio-panel" aria-label="Menu">
+        <button class="studio-close" type="button" aria-label="Close menu">×</button>
         <a href="#top">Home</a>
         <a href="#services">Blog</a>
         <a href="#packets">Shop</a>
@@ -491,11 +501,23 @@
     var btn = document.querySelector('.studio-burger');
     var panel = document.querySelector('.studio-panel');
     if (!btn || !panel) return;
-    btn.addEventListener('click', function () {
-        var open = document.body.classList.toggle('studio-menu-open');
+    function setOpen(open) {
+        document.body.classList.toggle('studio-menu-open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
         var svg = btn.querySelector('svg');
         if (svg) svg.classList.toggle('mw-vhmbgr-active', open);
+    }
+    btn.addEventListener('click', function () {
+        setOpen(!document.body.classList.contains('studio-menu-open'));
+    });
+    panel.addEventListener('click', function (event) {
+        if (event.target.closest('a') || event.target.closest('.studio-close') || event.target === panel) {
+            setOpen(false);
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setOpen(false);
     });
 })();
 </script>
