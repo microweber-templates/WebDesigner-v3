@@ -211,7 +211,10 @@
     }
     .studio-footer > small { display: block; margin-top: 36px; color: #fff; font-size: 14px; }
     @media (max-width: 1100px) {
-        .studio-services { grid-template-columns: repeat(2, 315px); }
+        .studio-services { grid-template-columns: repeat(2, minmax(0, 315px)); justify-content: center; }
+    }
+    @media (max-width: 1200px) {
+        .studio-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 700px) {
         .studio-header { height: 106px; padding: 0 44px 0 8px; }
