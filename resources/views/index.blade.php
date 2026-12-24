@@ -249,6 +249,7 @@
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 <div class="studio" id="top">
     <header class="studio-header">
         <a class="studio-wordmark" href="#top"><span>WEB DESIGN STUDIO</span></a>
@@ -524,4 +525,5 @@
     });
 })();
 </script>
+</div>
 @endsection
