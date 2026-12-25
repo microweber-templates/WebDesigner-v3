@@ -301,10 +301,10 @@
                 <img src="{{ template_asset('img/demo/XkKCui44iM0-1600.jpg') }}" alt="Person working at a desk">
                 <div class="studio-titleband"><div class="studio-titlebox"><h4>Web Design</h4></div></div>
             </div>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+            <p>Clean, responsive websites designed around your customers and built to load fast on every device. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
         </article>
         <article class="studio-card studio-card-flip">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+            <p>Digital products shaped by research, prototyping and real user feedback. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
             <div class="studio-shot">
                 <img src="{{ template_asset('img/demo/dWYU3i-mqEo-1600.jpg') }}" alt="Hands reviewing a layout">
                 <div class="studio-titleband"><div class="studio-titlebox"><h4>Marketing</h4></div></div>
@@ -315,10 +315,10 @@
                 <img src="{{ template_asset('img/demo/g1Kr4Ozfoac-1600.jpg') }}" alt="Designer at a laptop">
                 <div class="studio-titleband"><div class="studio-titlebox"><h4>Web Development</h4></div></div>
             </div>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+            <p>Logos, colour and type systems that make your business instantly recognisable. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
         </article>
         <article class="studio-card studio-card-flip">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
+            <p>Illustration, motion and video content that brings your story to life. Suspendisse quis porta tortor, id cursus mauris. Nulla facilisi.</p>
             <div class="studio-shot">
                 <img src="{{ template_asset('img/demo/CPs2X8JYmS8-1600.jpg') }}" alt="Person at a laptop">
                 <div class="studio-titleband"><div class="studio-titlebox"><h4>Branding</h4></div></div>
@@ -330,7 +330,7 @@
         <video autoplay muted loop playsinline src="{{ template_asset('img/demo/2516160-hd-1920-1080-24fps.mp4') }}"></video>
         <div class="studio-quality-overlay"></div>
         <div class="studio-quality-copy">
-            <h2>QUALITY DEVELEPMENT WEB DESIGN SERVICES</h2>
+            <h2>QUALITY DEVELOPMENT WEB DESIGN SERVICES</h2>
         </div>
     </section>
 
@@ -346,28 +346,28 @@
                 <h3>01</h3>
                 <div>
                     <h3>Web Design</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                    <p>Clean, responsive websites designed around your customers and built to load fast on every device.</p>
                 </div>
             </article>
             <article class="studio-best-item">
                 <h3>02</h3>
                 <div>
                     <h3>Product Design</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                    <p>Digital products shaped by research, prototyping and real user feedback.</p>
                 </div>
             </article>
             <article class="studio-best-item">
                 <h3>03</h3>
                 <div>
                     <h3>Branding</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                    <p>Logos, colour and type systems that make your business instantly recognisable.</p>
                 </div>
             </article>
             <article class="studio-best-item">
                 <h3>04</h3>
                 <div>
                     <h3>Graphic and video</h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi scelerisque justo sed mattis volutpat. Aenean eu felis nisi.</p>
+                    <p>Illustration, motion and video content that brings your story to life.</p>
                 </div>
             </article>
         </div>
